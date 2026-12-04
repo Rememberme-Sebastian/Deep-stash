@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ECEFF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1220" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Five a Day">
+<meta name="description" content="Five minutes a day of key ideas from science, history, philosophy and more.">
+<title>Five a Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one phone-width column. Home is a mood grid, lessons are full colour story cards, quiz closes each session. */
+:root {
+  --bg: #ECEFF5;
+  --surface: #FFFFFF;
+  --ink: #131A2C;
+  --muted: #5A6377;
+  --line: #D5DAE4;
+  --accent: #3949D6;
+  --accent-ink: #FFFFFF;
+  --good: #1D8456;
+  --good-bg: #DDF3E8;
+  --bad: #BF3B34;
+  --bad-bg: #FBE3E1;
+  --tile-s: 72%;
+  --tile-l: 90%;
+  --tile-ink-l: 24%;
+  --card-l: 84%;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1220; --surface: #171D2E; --ink: #E8EBF3; --muted: #99A2B6; --line: #2A3148;
+    --accent: #8E9BFF; --accent-ink: #0E1220;
+    --good: #57CB93; --good-bg: #173326; --bad: #F2847C; --bad-bg: #3A1D1C;
+    --tile-s: 34%; --tile-l: 19%; --tile-ink-l: 82%; --card-l: 24%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1220; --surface: #171D2E; --ink: #E8EBF3; --muted: #99A2B6; --line: #2A3148;
+  --accent: #8E9BFF; --accent-ink: #0E1220;
+  --good: #57CB93; --good-bg: #173326; --bad: #F2847C; --bad-bg: #3A1D1C;
+  --tile-s: 34%; --tile-l: 19%; --tile-ink-l: 82%; --card-l: 24%;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 32px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.app { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+/* Home */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1; }
+.brand span { color: var(--accent); }
+.date { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.stat { padding: 12px 10px; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; }
+.surprise {
+  border: 0; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink);
+  padding: 18px 20px; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.surprise b { font-family: var(--font-display); font-size: 20px; display: block; }
+.surprise small { opacity: 0.85; }
+.surprise .dice { font-family: var(--font-display); font-size: 34px; font-weight: 800; line-height: 1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  --h: 200;
+  border: 0; border-radius: var(--radius); text-align: left; padding: 14px 14px 16px;
+  background: hsl(var(--h) var(--tile-s) var(--tile-l)); color: hsl(var(--h) 60% var(--tile-ink-l));
+  display: flex; flex-direction: column; gap: 6px; min-height: 128px; position: relative;
+  transition: transform .15s ease;
+}
+.tile:active { transform: scale(.97); }
+.tile .glyph { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; opacity: .9; }
+.tile b { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.15; margin-top: auto; }
+.tile small { font-size: 12.5px; opacity: .85; line-height: 1.3; }
+.tile .done { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: var(--surface); color: var(--good); padding: 3px 8px; border-radius: 99px; }
+.row-link { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; text-align: left; }
+.row-link span { color: var(--muted); }
+.note { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+
+/* Lesson */
+.lesson { display: flex; flex-direction: column; gap: 14px; min-height: calc(100dvh - 60px); }
+.bar { display: flex; align-items: center; gap: 10px; }
+.close { border: 0; background: var(--surface); width: 38px; height: 38px; border-radius: 50%; font-size: 20px; line-height: 1; flex: none; }
+.segs { display: flex; gap: 5px; flex: 1; }
+.seg { height: 5px; flex: 1; border-radius: 3px; background: var(--line); overflow: hidden; }
+.seg i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s ease; }
+.seg.on i { width: 100%; }
+.card {
+  --h: 200;
+  flex: 1; border-radius: 26px; padding: 26px 24px; display: flex; flex-direction: column; gap: 16px;
+  background: hsl(var(--h) 70% var(--card-l)); color: hsl(var(--h) 55% var(--tile-ink-l));
+  min-height: 420px; position: relative; user-select: none; touch-action: pan-y;
+  animation: rise .28s ease;
+}
+@keyframes rise { from { transform: translateY(8px); opacity: .6; } to { transform: none; opacity: 1; } }
+.card .chip { align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: hsl(var(--h) 60% var(--tile-ink-l) / .12); padding: 5px 10px; border-radius: 99px; }
+.card h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 7.4vw, 34px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.card p { margin: 0; font-size: 17.5px; line-height: 1.55; max-width: 60ch; }
+.card .count { margin-top: auto; font-size: 13px; opacity: .75; font-variant-numeric: tabular-nums; }
+.card.take h2 { font-size: 22px; text-transform: uppercase; letter-spacing: .04em; }
+.card.take p { font-size: 20px; font-weight: 600; line-height: 1.45; }
+.tap { position: absolute; top: 0; bottom: 0; width: 30%; border: 0; background: transparent; }
+.tap.l { left: 0; } .tap.r { right: 0; }
+.actions { display: flex; gap: 10px; }
+.btn { border: 0; border-radius: 16px; padding: 15px 18px; font-weight: 700; font-size: 16px; }
+.btn.main { flex: 1; background: var(--ink); color: var(--bg); }
+.btn.ghost { background: var(--surface); border: 1px solid var(--line); }
+.btn.ghost[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Quiz */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.qcard .chip { align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.qcard h2 { font-family: var(--font-display); font-size: 24px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: left; border: 1.5px solid var(--line); background: var(--bg); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+.opt.right { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.why { border-radius: 14px; padding: 12px 14px; background: var(--bg); font-size: 15px; }
+.why b { display: block; }
+
+/* Done */
+.done-wrap { display: flex; flex-direction: column; gap: 16px; text-align: center; padding-top: 8vh; }
+.score { font-family: var(--font-display); font-weight: 800; font-size: 84px; line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.done-wrap h1 { font-size: 28px; }
+.done-wrap .stats { margin-top: 8px; }
+.stack { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+/* Saved */
+.saved-item { --h: 200; background: hsl(var(--h) var(--tile-s) var(--tile-l)); color: hsl(var(--h) 60% var(--tile-ink-l)); border-radius: var(--radius); padding: 16px 18px; }
+.saved-item small { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; opacity: .8; }
+.saved-item b { display: block; font-family: var(--font-display); font-size: 18px; line-height: 1.2; margin: 4px 0 6px; }
+.saved-item p { margin: 0; font-size: 15px; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 24px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const TOPICS = [
+  { id: "science", name: "Science", sub: "The body, space, the brain", h: 186, g: "Sc",
+    title: "Your second brain",
+    cards: [
+      ["You have a second brain. It lives in your gut.", "Wrapped around your digestive tract is a mesh of nerve cells. Scientists call it the enteric nervous system. It holds around 500 million neurons. That is more than your spinal cord."],
+      ["It can work without you.", "This system runs digestion on its own. It moves food along, mixes it and controls what gets absorbed. Even if the main link to the brain is cut, the gut keeps doing its job."],
+      ["Most of the talk goes up, not down.", "The vagus nerve connects gut and brain. Around 80% of its fibres carry signals from the gut up to the brain. So a gut feeling is not just a saying. Your gut is actually reporting in."],
+      ["Takeaway", "Around 90% of your body's serotonin is made in the gut. Most of it keeps digestion moving rather than lifting your mood. However, gut and brain are in constant contact. Look after one and you help the other."]
+    ],
+    quiz: [
+      ["Roughly how many neurons are in the gut's nervous system?", ["5 thousand", "500 million", "86 billion"], 1, "Around 500 million. 86 billion is the estimate for the whole brain."],
+      ["Which way do most vagus nerve signals travel?", ["Brain to gut", "Gut to brain", "Evenly both ways"], 1, "About 80% of the fibres carry information from the gut up to the brain."],
+      ["Where is most of the body's serotonin made?", ["The brain", "The gut", "The liver"], 1, "Around 90% is made in the gut, mainly to control digestion."]
+    ] },
+  { id: "history", name: "History", sub: "Empires, wars, inventions", h: 32, g: "Hi",
+    title: "Time is deeper than you think",
+    cards: [
+      ["Cleopatra lived closer to the Moon landing than to the Great Pyramid.", "The Great Pyramid of Giza was finished around 2560 BC. Cleopatra died in 30 BC. That is a gap of about 2,500 years. The Moon landing in 1969 came about 2,000 years after her."],
+      ["Oxford is older than the Aztecs.", "Teaching at Oxford was happening by 1096. The Aztec capital Tenochtitlan was founded in 1325. So students were sitting lectures in England for over 200 years before the Aztec empire began."],
+      ["Mammoths saw the pyramids go up.", "Most woolly mammoths died out around 10,000 years ago. However, a small group survived on Wrangel Island, off Siberia. They lasted until about 4,000 years ago. That is after the Great Pyramid was built."],
+      ["Takeaway", "We squash the past into one block called ancient. Actually, ancient people had their own ancient history. Stretch the timeline out in your head and every story makes more sense."]
+    ],
+    quiz: [
+      ["Which is closer in time to Cleopatra?", ["The building of the Great Pyramid", "The Moon landing"], 1, "About 2,000 years to the Moon landing compared with about 2,500 back to the pyramid."],
+      ["Which came first?", ["Teaching at Oxford", "The founding of Tenochtitlan"], 0, "Oxford teaching by 1096. Tenochtitlan in 1325."],
+      ["Where did the last woolly mammoths live?", ["Wrangel Island", "Iceland", "Tasmania"], 0, "A small island off Siberia, until about 4,000 years ago."]
+    ] },
+  { id: "thinking", name: "Thinking", sub: "Philosophy, Stoicism, logic", h: 262, g: "Th",
+    title: "Stoicism in five minutes",
+    cards: [
+      ["The most read journal in history was never meant to be read.", "Marcus Aurelius ruled Rome from 161 to 180 AD. At night he wrote notes to himself in Greek. We now call them Meditations. He wrote them to keep himself steady, not for anyone else."],
+      ["A former slave wrote the core rule.", "Epictetus was born a slave. He taught that some things are up to us and some are not. Your judgements and your actions are yours. Everything else, like other people, the weather or the result, is not."],
+      ["Seneca rehearsed bad days on purpose.", "Seneca would picture what could go wrong before it happened. The idea was to take the shock out of it. Plan for the bus not coming and you stay calm when it doesn't."],
+      ["Takeaway", "Before your next big day, split a page in two. On one side write what you control. On the other, what you don't. Put all your energy into the first list. That is Stoicism in practice."]
+    ],
+    quiz: [
+      ["What language did Marcus Aurelius write Meditations in?", ["Latin", "Greek", "Hebrew"], 1, "Greek was the language of philosophy for educated Romans."],
+      ["According to Epictetus, which is within your control?", ["The result of a game", "Your own judgements", "What others think of you"], 1, "Your judgements and actions are yours. Results and other people are not."],
+      ["Why did Seneca imagine bad outcomes?", ["To always expect the worst", "To take the shock out of them", "To avoid taking risks"], 1, "Rehearsing setbacks means they hit less hard if they come."]
+    ] },
+  { id: "people", name: "People", sub: "Psychology, persuasion, behaviour", h: 332, g: "Pe",
+    title: "Nobody is watching as much as you think",
+    cards: [
+      ["People notice you far less than you think.", "Psychologists call this the spotlight effect. We feel like everyone sees our mistakes, our hair and our outfit. Actually, most people are too busy thinking about themselves."],
+      ["The embarrassing t shirt test.", "In a 2000 study, Cornell students wore a Barry Manilow t shirt into a room of peers. They guessed about half the room would notice. Only about a quarter did."],
+      ["A small slip can make you more likeable.", "In 1966 Elliot Aronson played people a recording of a quiz contestant. When a very capable contestant spilled his coffee, listeners liked him more. This is the pratfall effect."],
+      ["Takeaway", "There is a catch. The slip only helps if people already see you as competent. So get good first. Then stop worrying about small mistakes. Most people won't notice, and the ones who do may like you more."]
+    ],
+    quiz: [
+      ["What is the spotlight effect?", ["Overestimating how much others notice us", "Performing better when watched", "Liking people who stand out"], 0, "We think we are being watched far more than we are."],
+      ["In the t shirt study, roughly how many peers noticed?", ["About half", "About a quarter", "Almost all"], 1, "Students guessed half. The real number was about a quarter."],
+      ["When does the pratfall effect make you more likeable?", ["Always", "When you are already seen as competent", "Only if you apologise"], 1, "For someone seen as average, the same slip lowered how much people liked them."]
+    ] },
+  { id: "money", name: "Money", sub: "Economics, investing, business", h: 148, g: "Mo",
+    title: "The quiet power of compounding",
+    cards: [
+      ["Most of Warren Buffett's fortune came after he turned 50.", "Buffett started investing as a kid. However, well over 90% of his wealth arrived after his 50th birthday. His key edge was not just skill. It was time."],
+      ["Growth on top of growth.", "Compounding means your returns start earning their own returns. In year one you earn on what you put in. By year ten you are earning on ten years of earnings as well."],
+      ["The rule of 72.", "Want to know how long it takes money to double? Divide 72 by the yearly growth rate. At 6% a year, money doubles in about 12 years. At 8%, about 9 years."],
+      ["Takeaway", "Compounding works on more than money. Skills, habits and relationships grow the same way. Small gains repeated over a long time beat big bursts that stop."]
+    ],
+    quiz: [
+      ["Using the rule of 72, how long does money take to double at 6% a year?", ["6 years", "12 years", "72 years"], 1, "72 divided by 6 is 12."],
+      ["What makes compounding so powerful?", ["Picking the perfect moment", "Returns earning their own returns", "Paying higher fees"], 1, "Growth builds on earlier growth, so the curve bends upward over time."],
+      ["What was a key ingredient in Buffett's wealth?", ["A lottery win", "A very long time horizon", "Inheriting a company"], 1, "Decades of compounding did most of the heavy lifting."]
+    ] },
+  { id: "culture", name: "Culture", sub: "Art, music, language", h: 8, g: "Cu",
+    title: "Words that flipped their meaning",
+    cards: [
+      ["In the 1300s, calling someone nice was an insult.", "Nice comes from the Latin nescius, which means not knowing. For centuries it meant foolish or silly. It only became a compliment in the 1700s."],
+      ["Silly used to mean blessed.", "It comes from the Old English word sælig, meaning happy or lucky. Over hundreds of years it slid from blessed, to innocent, to foolish."],
+      ["Awful was once a good thing.", "Awful meant full of awe. Something awful was grand and worthy of respect. Today it means the opposite, while awesome took over the good meaning."],
+      ["Takeaway", "Linguists call this semantic change. Every language is drifting all the time. Plenty of the words you use today will sound odd to people in 300 years."]
+    ],
+    quiz: [
+      ["What did nice originally mean?", ["Kind", "Foolish", "Tidy"], 1, "From the Latin nescius, meaning not knowing."],
+      ["Silly comes from an Old English word meaning...", ["Blessed or happy", "Clumsy", "Loud"], 0, "Sælig meant happy, lucky or blessed."],
+      ["What do linguists call words shifting meaning over time?", ["Semantic change", "Grammar drift", "Word decay"], 0, "Semantic change is the standard term."]
+    ] },
+  { id: "how", name: "How things work", sub: "Engineering, tech, machines", h: 216, g: "Hw",
+    title: "Why plane windows are round",
+    cards: [
+      ["Plane windows are round because of two crashes.", "In 1954 two de Havilland Comets broke apart in the air. The Comet was the world's first jet airliner. Engineers had to find out why."],
+      ["Every flight stretches the plane.", "To keep passengers comfortable, the cabin is pressurised. The body swells slightly on every climb and relaxes on every landing. Thousands of these cycles slowly tire the metal."],
+      ["Corners are where cracks start.", "A sharp corner focuses stress into one tiny point. On the Comet, fatigue cracks grew from the corners of square openings in the body. Eventually the metal tore."],
+      ["Takeaway", "A curve spreads stress around evenly. That is why every jet since has rounded windows. The key lesson for engineers is that failure, studied properly, is how things get safer."]
+    ],
+    quiz: [
+      ["What was the de Havilland Comet?", ["The first jet airliner", "A military bomber", "A space rocket"], 0, "It entered service in 1952 as the world's first commercial jet."],
+      ["What slowly weakened the Comet's metal?", ["Lightning strikes", "Repeated pressurising cycles", "Salt from the sea"], 1, "Each flight flexed the body. This is called metal fatigue."],
+      ["Why are rounded windows safer?", ["They are lighter", "They spread stress evenly", "They let in less light"], 1, "No sharp corner means no single point taking all the load."]
+    ] },
+  { id: "life", name: "Life skills", sub: "Sleep, health, communication", h: 96, g: "Li",
+    title: "What coffee is really doing",
+    cards: [
+      ["Coffee doesn't give you energy. It hides how tired you are.", "All day your brain builds up a chemical called adenosine. The more of it there is, the sleepier you feel. Scientists call this sleep pressure."],
+      ["Caffeine is a lookalike.", "Caffeine is shaped enough like adenosine to sit in its receptors. It blocks them, so the tired signal can't get through. The adenosine is still there. You just can't feel it."],
+      ["The crash is the backlog.", "When caffeine wears off, all that built up adenosine lands at once. That is the afternoon slump after a big morning coffee."],
+      ["Takeaway", "Caffeine has a half life of about five hours. A coffee at 3pm is still roughly half in your system at 8pm. Try a caffeine cut off around midday and see how you sleep."]
+    ],
+    quiz: [
+      ["What builds up in the brain to create sleep pressure?", ["Adenosine", "Adrenaline", "Melatonin"], 0, "Adenosine rises the longer you are awake."],
+      ["How does caffeine work?", ["It adds energy to your cells", "It blocks adenosine receptors", "It removes adenosine"], 1, "It masks the tired signal rather than removing it."],
+      ["Roughly what is caffeine's half life?", ["30 minutes", "About 5 hours", "About 24 hours"], 1, "It varies by person, but around five hours is typical."]
+    ] },
+  { id: "wild", name: "Wildcards", sub: "Weird facts, mysteries", h: 48, g: "Wi",
+    title: "Your fruit bowl is lying to you",
+    cards: [
+      ["A banana is a berry. A strawberry isn't.", "To a botanist, the names on the supermarket sign mean very little. What matters is how the fruit grows from the flower."],
+      ["What makes a berry.", "A true berry grows from one flower with one ovary, and has its seeds inside the flesh. Bananas, grapes, tomatoes and kiwifruit all qualify."],
+      ["Strawberries cheat.", "A strawberry's seeds sit on the outside. The red flesh grows from the base of the flower, not the ovary. Botanists call it an accessory fruit."],
+      ["Takeaway", "Peanuts aren't nuts either. They are legumes, related to peas and beans. Everyday names and scientific names often tell very different stories."]
+    ],
+    quiz: [
+      ["Which of these is a true berry?", ["Strawberry", "Raspberry", "Banana"], 2, "Bananas come from one ovary with seeds inside. Raspberries and strawberries do not."],
+      ["Where does a strawberry's red flesh grow from?", ["The ovary", "The base of the flower", "The leaves"], 1, "That is what makes it an accessory fruit."],
+      ["A peanut is actually a...", ["Nut", "Legume", "Tree seed"], 1, "Peanuts grow in pods underground, like a pea."]
+    ] }
+];
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("fad_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("fad_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+let S = {
+  streak: store.get("streak", 0), last: store.get("last", null),
+  ideas: store.get("ideas", 0), right: store.get("right", 0), asked: store.get("asked", 0),
+  done: store.get("done", []), saved: store.get("saved", [])
+};
+function save() { for (const k in S) store.set(k, S[k]); }
+
+let view = "home", topic = null, idx = 0, qi = 0, picked = null, score = 0;
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const acc = () => S.asked ? Math.round(S.right / S.asked * 100) + "%" : "–";
+
+function statsHTML() {
+  return `<div class="stats">
+    <div class="stat"><b>${S.streak}</b><small>Day streak</small></div>
+    <div class="stat"><b>${S.ideas}</b><small>Ideas</small></div>
+    <div class="stat"><b>${acc()}</b><small>Quiz score</small></div></div>`;
+}
+
+function render() {
+  if (view === "home") home();
+  else if (view === "lesson") lesson();
+  else if (view === "quiz") quiz();
+  else if (view === "done") done();
+  else if (view === "saved") saved();
+  window.scrollTo(0, 0);
+}
+
+function home() {
+  const d = new Date().toLocaleDateString("en-NZ", { weekday: "long", day: "numeric", month: "long" });
+  app.innerHTML = `
+    <div class="top"><div><div class="brand">Five a Day<span>.</span></div><div class="date">${d}</div></div></div>
+    ${statsHTML()}
+    <div><h1>What are you in the mood for?</h1><p class="lede">Pick a topic. Four ideas, a quick quiz, about five minutes.</p></div>
+    <button class="surprise" id="surprise"><div><b>Surprise me</b><small>A random topic you haven't done yet</small></div><span class="dice">?</span></button>
+    <div class="grid">${TOPICS.map(t => `
+      <button class="tile" style="--h:${t.h}" data-t="${t.id}">
+        ${S.done.includes(t.id) ? '<span class="done">Learned</span>' : ""}
+        <span class="glyph">${t.g}</span><b>${esc(t.name)}</b><small>${esc(t.sub)}</small>
+      </button>`).join("")}</div>
+    <button class="row-link" id="savedBtn"><b>Your stash</b><span>${S.saved.length} saved ${S.saved.length === 1 ? "idea" : "ideas"}</span></button>
+    <p class="note">Example build. One lesson per topic for now. The full app would serve a new one each day and never repeat what you've seen.</p>`;
+  app.querySelectorAll(".tile").forEach(b => b.onclick = () => start(b.dataset.t));
+  document.getElementById("surprise").onclick = () => {
+    const fresh = TOPICS.filter(t => !S.done.includes(t.id));
+    const pool = fresh.length ? fresh : TOPICS;
+    start(pool[Math.floor(Math.random() * pool.length)].id);
+  };
+  document.getElementById("savedBtn").onclick = () => { view = "saved"; render(); };
+}
+
+function start(id) { topic = TOPICS.find(t => t.id === id); idx = 0; qi = 0; score = 0; picked = null; view = "lesson"; render(); }
+
+function segs(active) {
+  const total = topic.cards.length + 1;
+  return `<div class="segs">${Array.from({ length: total }, (_, i) => `<div class="seg ${i <= active ? "on" : ""}"><i></i></div>`).join("")}</div>`;
+}
+function bar(active) { return `<div class="bar"><button class="close" id="close" aria-label="Back to topics">×</button>${segs(active)}</div>`; }
+
+function lesson() {
+  const [head, body] = topic.cards[idx];
+  const take = idx === topic.cards.length - 1;
+  const key = topic.id + ":" + idx;
+  const isSaved = S.saved.includes(key);
+  app.innerHTML = `<div class="lesson">
+    ${bar(idx)}
+    <article class="card ${take ? "take" : ""}" style="--h:${topic.h}" id="card">
+      <span class="chip">${esc(topic.name)} · ${esc(topic.title)}</span>
+      <h2>${esc(head)}</h2><p>${esc(body)}</p>
+      <span class="count">${idx + 1} of ${topic.cards.length}</span>
+      <button class="tap l" aria-label="Previous card"></button><button class="tap r" aria-label="Next card"></button>
+    </article>
+    <div class="actions">
+      <button class="btn ghost" id="stash" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>
+      <button class="btn main" id="next">${take ? "Start the quiz" : "Next idea"}</button>
+    </div></div>`;
+  document.getElementById("close").onclick = goHome;
+  document.getElementById("next").onclick = next;
+  app.querySelector(".tap.r").onclick = next;
+  app.querySelector(".tap.l").onclick = prev;
+  document.getElementById("stash").onclick = () => {
+    S.saved = isSaved ? S.saved.filter(k => k !== key) : [...S.saved, key]; save(); lesson();
+  };
+  const card = document.getElementById("card"); let x0 = null;
+  card.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  card.addEventListener("touchend", e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (dx < -50) next(); else if (dx > 50) prev();
+  });
+}
+function next() { if (idx < topic.cards.length - 1) { idx++; lesson(); } else { view = "quiz"; render(); } }
+function prev() { if (idx > 0) { idx--; lesson(); } }
+function goHome() { view = "home"; render(); }
+
+function quiz() {
+  const [q, opts, a, why] = topic.quiz[qi];
+  const answered = picked !== null;
+  app.innerHTML = `<div class="lesson">
+    ${bar(topic.cards.length)}
+    <section class="qcard">
+      <span class="chip">Quick check · ${qi + 1} of ${topic.quiz.length}</span>
+      <h2>${esc(q)}</h2>
+      <div class="opts">${opts.map((o, i) => {
+        let c = ""; if (answered) { if (i === a) c = "right"; else if (i === picked) c = "wrong"; }
+        return `<button class="opt ${c}" data-i="${i}" ${answered ? "disabled" : ""}>${esc(o)}</button>`;
+      }).join("")}</div>
+      ${answered ? `<div class="why"><b>${picked === a ? "Correct." : "Not quite."}</b>${esc(why)}</div>` : ""}
+    </section>
+    <div class="actions"><button class="btn main" id="qnext" ${answered ? "" : "disabled"}>${qi === topic.quiz.length - 1 ? "See results" : "Next question"}</button></div>
+  </div>`;
+  document.getElementById("close").onclick = goHome;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    picked = +b.dataset.i; if (picked === a) score++; quiz();
+  });
+  document.getElementById("qnext").onclick = () => {
+    picked = null;
+    if (qi < topic.quiz.length - 1) { qi++; quiz(); } else finish();
+  };
+}
+
+function finish() {
+  const t = today();
+  if (S.last !== t) {
+    const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    S.streak = S.last === y ? S.streak + 1 : 1; S.last = t;
+  }
+  if (!S.done.includes(topic.id)) { S.done.push(topic.id); S.ideas += topic.cards.length; }
+  S.right += score; S.asked += topic.quiz.length;
+  save(); view = "done"; render();
+}
+
+function done() {
+  const n = topic.quiz.length;
+  const msg = score === n ? "Locked in." : score >= n - 1 ? "Nearly perfect." : "Worth another look.";
+  app.innerHTML = `<div class="done-wrap">
+    <div class="score">${score}/${n}</div>
+    <h1>${msg}</h1>
+    <p class="lede">${esc(topic.title)} is now in your head. Four new ideas banked.</p>
+    ${statsHTML()}
+    <div class="stack">
+      <button class="btn main" id="again">Surprise me with another</button>
+      <button class="btn ghost" id="home">Back to topics</button>
+    </div></div>`;
+  document.getElementById("home").onclick = goHome;
+  document.getElementById("again").onclick = () => {
+    const fresh = TOPICS.filter(t => !S.done.includes(t.id));
+    const pool = fresh.length ? fresh : TOPICS.filter(t => t.id !== topic.id);
+    start(pool[Math.floor(Math.random() * pool.length)].id);
+  };
+}
+
+function saved() {
+  const items = S.saved.map(k => { const [id, i] = k.split(":"); const t = TOPICS.find(x => x.id === id); return t && t.cards[+i] ? { t, c: t.cards[+i] } : null; }).filter(Boolean);
+  app.innerHTML = `
+    <div class="bar"><button class="close" id="close" aria-label="Back to topics">×</button><div class="brand" style="font-size:22px">Your stash</div></div>
+    ${items.length ? items.map(({ t, c }) => `<div class="saved-item" style="--h:${t.h}"><small>${esc(t.name)}</small><b>${esc(c[0] === "Takeaway" ? t.title : c[0])}</b><p>${esc(c[1])}</p></div>`).join("")
+      : `<div class="empty">Nothing saved yet. Tap Save on any card to keep it here.</div>`}`;
+  document.getElementById("close").onclick = goHome;
+}
+
+document.addEventListener("keydown", e => {
+  if (view === "lesson") { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); }
+});
+render();
+</script>
+</body>
+</html>
